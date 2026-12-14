@@ -23,7 +23,7 @@ services:
       - caddy_config:/config
     healthcheck:
       test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8087/health || exit 1"]
-      interval: 30s
+      interval: 60s
       timeout: 5s
       retries: 3
       start_period: 10s
@@ -91,7 +91,7 @@ services:
       - MAIL_FROM_NAME=${MAIL_FROM_NAME:-}
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8087/health')"]
-      interval: 15s
+      interval: 60s
       timeout: 5s
       retries: 5
       start_period: 45s
